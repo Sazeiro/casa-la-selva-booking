@@ -8,3 +8,10 @@ out/
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+
+# archivos internos de v0 (solo existen en su preview)
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+instrumentation-client.js
+instrumentation-client.ts
