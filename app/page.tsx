@@ -1,93 +1,142 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { HeroSection } from "@/components/hero-section";
 import { BookingStep } from "@/components/booking-step";
 import { InstructionSteps } from "@/components/instruction-step";
-import { StepIndicator } from "@/components/step-indicator";
-import { ArrowLeft, Trees } from "lucide-react";
+
+type View = "home" | "book" | "guest";
+
+const DEFAULT_TITLE = "Casa La Selva | Instrucciones para Huéspedes";
+
+function viewFromHash(hash: string): View {
+  if (hash === "#quiero-reservar") return "book";
+  if (hash === "#ya-reserve") return "guest";
+  return "home";
+}
+
+function hashForView(view: View): string {
+  if (view === "book") return "#quiero-reservar";
+  if (view === "guest") return "#ya-reserve";
+  return "";
+}
 
 export default function Page() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRef = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState<View>("home");
 
-  const scrollToSteps = () => {
-    setCurrentStep(1);
-    setTimeout(() => {
-      stepsRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+  useEffect(() => {
+    const sync = () => {
+      setView(viewFromHash(window.location.hash));
+      window.scrollTo(0, 0);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    const titles: Record<View, string> = {
+      home: DEFAULT_TITLE,
+      book: "Quiero reservar | Casa La Selva",
+      guest: "Ya reservé | Casa La Selva",
+    };
+    document.title = titles[view];
+  }, [view]);
+
+  const navigate = (next: View) => {
+    const hash = hashForView(next);
+    if (!hash) {
+      if (window.location.hash) {
+        window.history.pushState(
+          null,
+          "",
+          window.location.pathname + window.location.search
+        );
+      }
+      setView("home");
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (window.location.hash === hash) {
+      setView(next);
+      window.scrollTo(0, 0);
+      return;
+    }
+    window.location.hash = hash;
   };
 
-  const handleConfirmBooking = () => {
-    setCurrentStep(2);
-    setTimeout(() => {
-      stepsRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
+  if (view === "home") {
+    return (
+      <main className="min-h-dvh">
+        <HeroSection
+          onBooked={() => navigate("guest")}
+          onReserve={() => navigate("book")}
+        />
+      </main>
+    );
+  }
 
-  const handleBackToBooking = () => {
-    setCurrentStep(1);
-    setTimeout(() => {
-      stepsRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
+  const switchLabel = view === "guest" ? "Quiero reservar" : "Ya reservé";
 
   return (
-    <main className="min-h-screen">
-      <HeroSection onGetStarted={scrollToSteps} />
-
-      {currentStep > 0 && (
-        <section
-          ref={stepsRef}
-          className="relative min-h-screen py-16 px-4"
-        >
-          <div className="max-w-3xl mx-auto">
-            <div className="flex items-center justify-center gap-2 mb-8">
-              <Trees className="w-6 h-6 text-primary" />
-              <span className="font-serif text-xl text-primary">
-                Casa La Selva
-              </span>
-            </div>
-
-            <StepIndicator currentStep={currentStep} />
-
-            {currentStep === 1 && (
-              <BookingStep onConfirmBooking={handleConfirmBooking} />
-            )}
-
-            {currentStep === 2 && (
-              <div className="space-y-8">
-                <button
-                  onClick={handleBackToBooking}
-                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors font-sans text-sm"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  Volver a Reservar
-                </button>
-
-                <InstructionSteps />
-
-                <div className="text-center pt-8 pb-4 border-t border-border">
-                  <p className="font-serif text-2xl text-foreground mb-2">
-                    ¡Disfruta tu estancia!
-                  </p>
-                  <p className="text-muted-foreground font-sans leading-relaxed">
-                    Si necesitas algo, no dudes en contactarnos. Esperamos que
-                    pases un tiempo maravilloso en Casa La Selva.
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      <footer className="bg-foreground py-8 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="font-serif text-lg text-primary-foreground/90 mb-1">
+    <main className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md">
+        <div className="mx-auto max-w-3xl px-4 pt-[max(0.35rem,env(safe-area-inset-top))] pb-1">
+          <p className="pt-1 text-center font-serif text-lg leading-none text-primary">
             Casa La Selva
           </p>
-          <p className="text-primary-foreground/50 font-sans text-sm">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => navigate("home")}
+              className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Inicio
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(view === "guest" ? "book" : "guest")}
+              className="inline-flex min-h-11 items-center font-sans text-sm font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {switchLabel}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section className="flex-1 px-4 py-6 sm:py-12">
+        <div className="mx-auto max-w-3xl">
+          {view === "book" ? (
+            <BookingStep onAlreadyBooked={() => navigate("guest")} />
+          ) : (
+            <div className="space-y-8">
+              <InstructionSteps />
+              <div className="border-t border-border pt-8 pb-4 text-center">
+                <p className="mb-2 font-serif text-2xl text-foreground">
+                  ¡Disfruta tu estancia!
+                </p>
+                <p className="font-sans leading-relaxed text-muted-foreground">
+                  Si necesitas algo, no dudes en contactarnos. Esperamos que
+                  pases un tiempo maravilloso en Casa La Selva.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <footer className="bg-foreground px-4 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-1 font-serif text-lg text-primary-foreground/90">
+            Casa La Selva
+          </p>
+          <p className="font-sans text-sm text-primary-foreground/50">
             Tu hogar en la playa
           </p>
         </div>

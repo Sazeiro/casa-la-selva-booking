@@ -8,7 +8,6 @@ import {
   Home,
   LogOut,
   ChevronRight,
-  ImageIcon,
   Play,
   X,
   ExternalLink,
@@ -27,7 +26,7 @@ type Instruction =
  *  - Place your photos in: public/images/
  *  - Name them: arrival.jpg, keys.jpg, interior.jpg, checkout.jpg
  *  - Recommended size: 1200x600 or larger
- *  - The page will show a placeholder hint until you add the file
+ *  - If the file is missing, the step shows the title bar without a photo
  *
  *  VIDEOS:
  *  - Set the `videoUrl` for any step below
@@ -186,70 +185,46 @@ function StepCard({
   const video = step.videoUrl ? getEmbedUrl(step.videoUrl) : null;
   const hasVideo = video && video.src;
   const hasImage = step.image && step.image.length > 0;
+  const showPhoto = Boolean(hasImage && !imgError);
 
   return (
     <div className="bg-card border border-border rounded-xl overflow-hidden">
-      {/* Photo header - only show if image is provided */}
-      {hasImage ? (
-        <div className="relative h-48 md:h-64">
-          {!imgError ? (
-            <Image
-              src={step.image || "/placeholder.svg"}
-              alt={step.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 768px"
-              onError={() => setImgError(true)}
-            />
-          ) : null}
-
-          {/* Fallback / placeholder when no photo is present */}
-          {imgError && (
-            <div className="absolute inset-0 bg-muted flex flex-col items-center justify-center gap-2">
-              <ImageIcon className="w-10 h-10 text-muted-foreground/40" />
-              <span className="text-muted-foreground/60 font-sans text-sm text-center px-4">
-                Agrega tu foto en{" "}
-                <code className="bg-muted-foreground/10 px-1.5 py-0.5 rounded text-xs">
-                  /public{step.image}
-                </code>
-              </span>
-            </div>
-          )}
-
-          {/* Overlay */}
-          {!imgError && <div className="absolute inset-0 bg-foreground/40" />}
-
-          {/* Step label */}
-          <div className="absolute bottom-4 left-4 flex items-center gap-3 z-10">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-sans font-bold text-sm">
+      {showPhoto ? (
+        <div className="relative h-44 sm:h-64">
+          <Image
+            src={step.image}
+            alt={step.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+            onError={() => setImgError(true)}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#10261c]/80 via-[#10261c]/25 to-[#10261c]/10" />
+          <div className="absolute inset-x-4 bottom-4 z-10 flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary">
+              <span className="font-sans text-sm font-bold text-primary-foreground">
                 {index + 1}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <Icon
-                className={`w-5 h-5 ${imgError ? "text-muted-foreground" : "text-primary-foreground"}`}
-              />
-              <h3
-                className={`font-serif text-xl md:text-2xl ${imgError ? "text-foreground" : "text-primary-foreground"}`}
-              >
+            <div className="flex min-w-0 items-center gap-2">
+              <Icon className="h-5 w-5 shrink-0 text-primary-foreground" />
+              <h3 className="font-serif text-xl leading-tight text-primary-foreground md:text-2xl">
                 {step.title}
               </h3>
             </div>
           </div>
         </div>
       ) : (
-        /* Header without image - just title bar */
         <div className="bg-primary/10 p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-sans font-bold text-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary">
+              <span className="font-sans text-sm font-bold text-primary-foreground">
                 {index + 1}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <Icon className="w-5 h-5 text-primary" />
-              <h3 className="font-serif text-xl md:text-2xl text-foreground">
+            <div className="flex min-w-0 items-center gap-2">
+              <Icon className="h-5 w-5 shrink-0 text-primary" />
+              <h3 className="font-serif text-xl leading-tight text-foreground md:text-2xl">
                 {step.title}
               </h3>
             </div>
@@ -258,7 +233,7 @@ function StepCard({
       )}
 
       {/* Content body */}
-      <div className="p-6 space-y-5">
+      <div className="space-y-5 p-5 sm:p-6">
         {/* Description paragraph */}
         {step.description && (
           <p className="text-muted-foreground font-sans leading-relaxed">
@@ -328,17 +303,17 @@ function StepCard({
                 className="flex items-start gap-3 text-foreground"
               >
                 <ChevronRight className="w-4 h-4 text-accent mt-1 shrink-0" />
-                <div className="font-sans leading-relaxed">
+                <div className="min-w-0 font-sans leading-relaxed break-words">
                   <span>{text}</span>
                   {isRich && instruction.link && (
                     <a
                       href={instruction.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 ml-2 text-primary font-bold hover:underline"
+                      className="mt-2 flex min-h-11 w-fit items-center gap-1.5 font-bold text-primary hover:underline"
                     >
                       {instruction.linkLabel || "Ver enlace"}
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   )}
                 </div>
@@ -346,6 +321,12 @@ function StepCard({
             );
           })}
         </ul>
+
+        {"farewell" in step && step.farewell ? (
+          <p className="border-t border-border pt-4 font-serif text-lg leading-relaxed text-foreground">
+            {step.farewell}
+          </p>
+        ) : null}
       </div>
     </div>
   );
