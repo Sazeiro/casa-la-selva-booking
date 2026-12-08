@@ -4,11 +4,11 @@ import { Playfair_Display, Lato } from 'next/font/google'
 
 import './globals.css'
 
-const _playfair = Playfair_Display({
+const playfair = Playfair_Display({
   subsets: ['latin'],
   variable: '--font-playfair',
 })
-const _lato = Lato({
+const lato = Lato({
   subsets: ['latin'],
   weight: ['300', '400', '700'],
   variable: '--font-lato',
@@ -16,8 +16,8 @@ const _lato = Lato({
 
 export const metadata: Metadata = {
   title: 'Casa La Selva | Instrucciones para Huéspedes',
-  description:
-    'Bienvenidos a Casa La Selva. Reserva tu estancia y encuentra todas las instrucciones que necesitas para una visita perfecta.',
+    description:
+    'Bienvenidos a Casa La Selva. Si ya reservaste, encuentra el pago, la llegada y las instrucciones de la casa. Si todavía no, reserva por Booking.com o Airbnb.',
 }
 
 export const viewport: Viewport = {
@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${playfair.variable} ${lato.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   )
