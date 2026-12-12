@@ -154,11 +154,10 @@ export function InstructionSteps() {
     <div className="space-y-6">
       <div className="text-center mb-8">
         <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-3">
-          Instrucciones para tu Estancia
+          Guía de llegada
         </h2>
         <p className="text-muted-foreground font-sans text-lg leading-relaxed max-w-lg mx-auto">
-          Sigue estos pasos para disfrutar de una experiencia perfecta en Casa
-          La Selva.
+          Pago, cómo llegar, la casa y el check-out.
         </p>
       </div>
 

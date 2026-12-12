@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { CalendarDays, ChevronRight, KeyRound, type LucideIcon } from "lucide-react";
+import { DIRECT_DISCOUNT_PERCENT } from "@/lib/booking-config";
 import { cn } from "@/lib/utils";
 
 export function HeroSection({
@@ -20,13 +21,13 @@ export function HeroSection({
         <div className="w-full max-w-3xl">
           <div className="mx-auto max-w-xl text-center">
             <p className="mb-3 font-sans text-xs tracking-[0.28em] text-[#efe6d4] uppercase sm:text-sm">
-              Bienvenidos a
+              Ostende · Buenos Aires
             </p>
             <h1 className="font-serif text-[2.75rem] leading-[1.05] text-balance text-[#f7f3ea] sm:text-6xl md:text-7xl">
               Casa La Selva
             </h1>
             <p className="mx-auto mt-4 max-w-md font-sans text-base leading-relaxed text-[#e7e0d2] sm:text-lg">
-              Tu refugio en la playa te espera. Elige cómo seguir.
+              Casa para 6 personas, con parrilla y mascotas bienvenidas.
             </p>
             <div
               aria-hidden
@@ -52,18 +53,13 @@ export function HeroSection({
             />
             <PathChoice
               title="Quiero reservar"
-              description="Booking.com y Airbnb"
+              description={`Fechas, precio y ${DIRECT_DISCOUNT_PERCENT}% menos que en Booking / Airbnb`}
               icon={CalendarDays}
               onClick={onReserve}
             />
           </div>
         </div>
       </div>
-
-      <footer className="relative z-10 px-4 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center">
-        <p className="mb-1 font-serif text-lg text-[#f7f3ea]/90">Casa La Selva</p>
-        <p className="font-sans text-sm text-[#f7f3ea]/65">Tu hogar en la playa</p>
-      </footer>
     </section>
   );
 }

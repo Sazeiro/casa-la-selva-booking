@@ -8,7 +8,7 @@ import { InstructionSteps } from "@/components/instruction-step";
 
 type View = "home" | "book" | "guest";
 
-const DEFAULT_TITLE = "Casa La Selva | Instrucciones para Huéspedes";
+const DEFAULT_TITLE = "Casa La Selva · Ostende";
 
 function viewFromHash(hash: string): View {
   if (hash === "#quiero-reservar") return "book";
@@ -42,7 +42,7 @@ export default function Page() {
   useEffect(() => {
     const titles: Record<View, string> = {
       home: DEFAULT_TITLE,
-      book: "Quiero reservar | Casa La Selva",
+      book: "Reservá directo | Casa La Selva",
       guest: "Ya reservé | Casa La Selva",
     };
     document.title = titles[view];
@@ -82,11 +82,12 @@ export default function Page() {
   }
 
   const switchLabel = view === "guest" ? "Quiero reservar" : "Ya reservé";
+  const width = view === "book" ? "max-w-4xl" : "max-w-3xl";
 
   return (
     <main className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md">
-        <div className="mx-auto max-w-3xl px-4 pt-[max(0.35rem,env(safe-area-inset-top))] pb-1">
+        <div className={`mx-auto ${width} px-4 pt-[max(0.35rem,env(safe-area-inset-top))] pb-1`}>
           <p className="pt-1 text-center font-serif text-lg leading-none text-primary">
             Casa La Selva
           </p>
@@ -110,8 +111,8 @@ export default function Page() {
         </div>
       </header>
 
-      <section className="flex-1 px-4 py-6 sm:py-12">
-        <div className="mx-auto max-w-3xl">
+      <section className="flex-1 px-4 py-8 sm:px-6 sm:py-14">
+        <div className={`mx-auto ${width}`}>
           {view === "book" ? (
             <BookingStep onAlreadyBooked={() => navigate("guest")} />
           ) : (
@@ -119,11 +120,10 @@ export default function Page() {
               <InstructionSteps />
               <div className="border-t border-border pt-8 pb-4 text-center">
                 <p className="mb-2 font-serif text-2xl text-foreground">
-                  ¡Disfruta tu estancia!
+                  ¡Que lo disfruten!
                 </p>
                 <p className="font-sans leading-relaxed text-muted-foreground">
-                  Si necesitas algo, no dudes en contactarnos. Esperamos que
-                  pases un tiempo maravilloso en Casa La Selva.
+                  Si necesitás algo, escribinos.
                 </p>
               </div>
             </div>
@@ -137,7 +137,7 @@ export default function Page() {
             Casa La Selva
           </p>
           <p className="font-sans text-sm text-primary-foreground/50">
-            Tu hogar en la playa
+            Ostende, Buenos Aires
           </p>
         </div>
       </footer>
