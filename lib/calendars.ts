@@ -22,10 +22,10 @@ const SUCCESS_TTL_MS = 20 * 60 * 1000;
 const ERROR_TTL_MS = 2 * 60 * 1000;
 
 const DISCONNECTED_NOTICE =
-  "La disponibilidad de Airbnb/Booking todavía no está conectada. El calendario es usable: elegí tus fechas y te confirmamos por WhatsApp.";
+  "La disponibilidad de Airbnb y Booking todavía no está conectada. Elegí fechas y te confirmamos por WhatsApp.";
 
 const FETCH_ERROR_NOTICE =
-  "No pudimos leer los calendarios de Airbnb/Booking ahora. El calendario sigue usable: elegí tus fechas y te confirmamos por WhatsApp.";
+  "No pudimos leer los calendarios de Airbnb y Booking. Elegí fechas y te confirmamos por WhatsApp.";
 
 /**
  * Une feeds de Booking + Airbnb.
@@ -62,16 +62,16 @@ export function combineFeeds(
 
 function partialNotice(booking: FeedState, airbnb: FeedState): string | null {
   if (booking === "error") {
-    return "No pudimos leer el calendario de Booking. Puede faltar alguna noche ocupada.";
+    return "No pudimos leer el calendario de Booking: puede faltar alguna noche ocupada.";
   }
   if (airbnb === "error") {
-    return "No pudimos leer el calendario de Airbnb. Puede faltar alguna noche ocupada.";
+    return "No pudimos leer el calendario de Airbnb: puede faltar alguna noche ocupada.";
   }
   if (booking === "missing") {
-    return "El calendario de Booking todavía no está conectado. Puede faltar alguna noche ocupada.";
+    return "Falta conectar el calendario de Booking: puede faltar alguna noche ocupada.";
   }
   if (airbnb === "missing") {
-    return "El calendario de Airbnb todavía no está conectado. Puede faltar alguna noche ocupada.";
+    return "Falta conectar el calendario de Airbnb: puede faltar alguna noche ocupada.";
   }
   return null;
 }

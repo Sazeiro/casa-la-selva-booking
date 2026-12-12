@@ -1,50 +1,45 @@
 /**
  * Datos de la casa para la sección «Reservá directo».
  * Fotos: usar las de /public/images (misma carpeta que la guía de llegada).
+ * Comodidades y reglas: solo cosas reales y verificables (ver guía de llegada).
  */
+
+export type AmenityIcon =
+  | "guests"
+  | "bed"
+  | "bath"
+  | "grill"
+  | "pets"
+  | "wifi"
+  | "parking"
+  | "beach";
 
 export const HOUSE_INFO = {
   name: "Casa La Selva",
-  place: "Ostende, Buenos Aires, Argentina",
+  place: "Ostende, Buenos Aires",
   address: "Leandro N. Alem 1063, Ostende",
   maxGuests: 6,
   bedrooms: 3,
   bathrooms: 2,
-  tagline: "Tu refugio en la playa, a pasos de la arena.",
   photos: [
-    {
-      src: "/images/hero.jpg",
-      alt: "Exterior de Casa La Selva en Ostende",
-    },
-    {
-      src: "/images/arrival.jpg",
-      alt: "Acceso y entorno de la casa",
-    },
-    {
-      src: "/images/keys.jpg",
-      alt: "Detalle de la casa",
-    },
-    {
-      src: "/images/checkout.jpg",
-      alt: "Ambiente de Casa La Selva",
-    },
+    { src: "/images/hero.jpg", alt: "Frente de Casa La Selva" },
+    { src: "/images/keys.jpg", alt: "Portón de entrada de la casa" },
+    { src: "/images/checkout.jpg", alt: "La playa de Ostende al atardecer" },
   ],
   amenities: [
-    "Hasta 6 personas",
-    "3 dormitorios",
-    "2 baños",
-    "Parrilla",
-    "Acepta mascotas",
-    "Wi-Fi",
-    "Estacionamiento en la propiedad",
-    "Sillas y sombrilla de playa",
-  ],
+    { icon: "guests", label: "Hasta 6 personas" },
+    { icon: "bed", label: "3 dormitorios" },
+    { icon: "bath", label: "2 baños" },
+    { icon: "grill", label: "Parrilla" },
+    { icon: "pets", label: "Mascotas OK" },
+    { icon: "wifi", label: "Wi-Fi" },
+    { icon: "parking", label: "Estacionamiento" },
+    { icon: "beach", label: "Sillas y sombrilla" },
+  ] satisfies readonly { icon: AmenityIcon; label: string }[],
+  /** Los horarios de check-in/out salen de booking-config.ts. */
   rules: [
-    "Check-in desde las 15:00 · check-out hasta las 11:00.",
-    "Máximo 6 huéspedes.",
-    "Se aceptan mascotas: avisanos en el pedido.",
-    "Cuidá la casa como si fuera tuya: cerrá ventanas y postigones al salir.",
-    "Si usás la parrilla o las sillas de playa, devolvélas a su lugar.",
-    "La reserva directa se confirma por WhatsApp; el pago es por transferencia bancaria (sin cobro online en esta página).",
+    "Mascotas sí, avisanos antes.",
+    "Parrilla y sillas de playa: dejalas donde estaban.",
+    "Al irte, cerrá ventanas y postigones.",
   ],
 } as const;

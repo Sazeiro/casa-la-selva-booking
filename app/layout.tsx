@@ -15,9 +15,9 @@ const lato = Lato({
 })
 
 export const metadata: Metadata = {
-  title: 'Casa La Selva | Instrucciones para Huéspedes',
+  title: 'Casa La Selva · Ostende',
   description:
-    'Bienvenidos a Casa La Selva en Ostende. Si ya reservaste, encontrá el pago, la llegada y las instrucciones. Si todavía no, reservá directo (con descuento) o por Booking.com / Airbnb.',
+    'Casa en Ostende para 6 personas: 3 dormitorios, 2 baños, parrilla y mascotas. Reservá directo con 10% de descuento o mirá la guía de llegada.',
 }
 
 export const viewport: Viewport = {

@@ -3,7 +3,7 @@
 import { createContext, useContext, useRef, type RefObject } from "react";
 import { DayPicker, useDayRender, type DayContentProps, type DayProps } from "react-day-picker";
 import { es } from "date-fns/locale";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import {
   addDaysISO,
   formatLocalDate,
@@ -85,7 +85,6 @@ export function AvailabilityCalendar({
   checkIn,
   checkOut,
   onDay,
-  externalConnected,
   notice,
   hint,
 }: {
@@ -96,7 +95,6 @@ export function AvailabilityCalendar({
   checkIn: string | null;
   checkOut: string | null;
   onDay: (iso: string) => void;
-  externalConnected: boolean;
   notice: string | null;
   hint: string | null;
 }) {
@@ -119,16 +117,8 @@ export function AvailabilityCalendar({
     <CalendarContext.Provider value={{ occupied, checkIn, checkOut }}>
       <div
         data-testid="availability-calendar"
-        className="booking-calendar mx-auto w-full max-w-md rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4"
+        className="booking-calendar w-full rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_rgba(20,48,38,0.04)] sm:p-5"
       >
-        {notice ? (
-          <p
-            data-testid="calendar-notice"
-            className="mb-3 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-sm leading-snug text-foreground"
-          >
-            {notice}
-          </p>
-        ) : null}
         <DayPicker
           mode="range"
           locale={es}
@@ -194,25 +184,36 @@ export function AvailabilityCalendar({
             IconRight: () => <ChevronRight className="h-5 w-5" />,
           }}
         />
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
-          <li className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-sm bg-foreground/10" />
-            Ocupada{externalConnected ? "" : " (sin sync externo)"}
-          </li>
-          <li className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-sm bg-primary" />
-            Tu estadía
-          </li>
-        </ul>
-        {hint ? (
-          <p role="status" className="mt-3 text-sm leading-snug text-foreground">
-            {hint}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-3">
+          {hint ? (
+            <p role="status" className="text-sm font-bold leading-snug text-foreground">
+              {hint}
+            </p>
+          ) : (
+            <p className="text-sm leading-snug text-muted-foreground">
+              {checkOut ? "Tocá otro día para cambiar." : "Tocá la llegada y después la salida."}
+            </p>
+          )}
+          <ul className="flex gap-3 text-xs text-muted-foreground">
+            <li className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-foreground/20" />
+              Ocupado
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+              Tus fechas
+            </li>
+          </ul>
+        </div>
+        {notice ? (
+          <p
+            data-testid="calendar-notice"
+            className="mt-3 flex gap-2 text-xs leading-snug text-muted-foreground"
+          >
+            <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
+            {notice}
           </p>
-        ) : checkOut ? null : (
-          <p className="mt-3 text-sm leading-snug text-muted-foreground">
-            Tocá la llegada y después la salida.
-          </p>
-        )}
+        ) : null}
       </div>
     </CalendarContext.Provider>
   );
