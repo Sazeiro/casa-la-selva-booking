@@ -52,7 +52,7 @@ export function HeroSection({
             />
             <PathChoice
               title="Quiero reservar"
-              description="Booking.com y Airbnb"
+              description="Reservá directo o por Booking / Airbnb"
               icon={CalendarDays}
               onClick={onReserve}
             />

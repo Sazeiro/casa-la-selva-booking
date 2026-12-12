@@ -16,8 +16,8 @@ const lato = Lato({
 
 export const metadata: Metadata = {
   title: 'Casa La Selva | Instrucciones para Huéspedes',
-    description:
-    'Bienvenidos a Casa La Selva. Si ya reservaste, encuentra el pago, la llegada y las instrucciones de la casa. Si todavía no, reserva por Booking.com o Airbnb.',
+  description:
+    'Bienvenidos a Casa La Selva en Ostende. Si ya reservaste, encontrá el pago, la llegada y las instrucciones. Si todavía no, reservá directo (con descuento) o por Booking.com / Airbnb.',
 }
 
 export const viewport: Viewport = {

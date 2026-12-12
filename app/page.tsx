@@ -42,7 +42,7 @@ export default function Page() {
   useEffect(() => {
     const titles: Record<View, string> = {
       home: DEFAULT_TITLE,
-      book: "Quiero reservar | Casa La Selva",
+      book: "Reservá directo | Casa La Selva",
       guest: "Ya reservé | Casa La Selva",
     };
     document.title = titles[view];
